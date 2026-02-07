@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You 💖</title>
+
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    font-family: 'Segoe UI', cursive;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .card {
+    background: white;
+    padding: 45px 50px;
+    border-radius: 30px;
+    text-align: center;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.25);
+    animation: pop 0.8s ease;
+    max-width: 420px;
+    z-index: 2;
+  }
+
+  @keyframes pop {
+    0% { transform: scale(0.4); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  h1 {
+    color: #ff2e63;
+    font-size: 28px;
+    margin-bottom: 25px;
+  }
+
+  p {
+    color: #555;
+    font-size: 18px;
+    margin-bottom: 30px;
+  }
+
+  button {
+    padding: 14px 36px;
+    font-size: 18px;
+    border-radius: 40px;
+    border: none;
+    cursor: pointer;
+    margin: 10px;
+    transition: 0.25s;
+  }
+
+  #yes {
+    background: #ff2e63;
+    color: white;
+  }
+
+  #yes:hover {
+    transform: scale(1.15);
+    box-shadow: 0 0 25px #ff2e63;
+  }
+
+  #no {
+    background: #eee;
+    position: absolute;
+  }
+
+  .heart {
+    position: absolute;
+    font-size: 22px;
+    animation: float 6s linear infinite;
+    opacity: 0.8;
+  }
+
+  @keyframes float {
+    from { transform: translateY(100vh) scale(1); }
+    to { transform: translateY(-10vh) scale(1.4); opacity: 0; }
+  }
+
+  .shake {
+    animation: shake 0.4s;
+  }
+
+  @keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    50% { transform: translateX(5px); }
+    75% { transform: translateX(-5px); }
+    100% { transform: translateX(0); }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+  <h1>💖 Oyee oye… Pglu YOU 💖</h1>
+  <p>
+    Vo m soch rha tha …<br>
+    tum thodi thodi puri meri ho jati🫣<br>
+    Ho to meri hi ab fta ft niche haa kr do? 🌸
+  </p>
+
+  <button id="Aree haa baba haa" onclick="accept()">YES 😍</button>
+  <button id="no">NO 🙄</button>
+</div>
+
+<script>
+  const noBtn = document.getElementById("no");
+  const card = document.getElementById("card");
+
+  const noTexts = [
+    "Chata pdega idhr 😐",
+    "Abe pagl h kya? 🤨",
+    "Tu meri h pagli 😏",
+    "Nakhre dekho is ldki ke 😭",
+    "Maan ja syanti se 😤",
+    "Bhoot nhi ho rha ab 😅"
+  ];
+
+  noBtn.addEventListener("mouseover", () => {
+    noBtn.style.left = Math.random() * (window.innerWidth - 120) + "px";
+    noBtn.style.top = Math.random() * (window.innerHeight - 60) + "px";
+    noBtn.textContent = noTexts[Math.floor(Math.random() * noTexts.length)];
+    card.classList.add("shake");
+    setTimeout(() => card.classList.remove("shake"), 400);
+  });
+
+  function accept() {
+    // hearts explosion
+    for (let i = 0; i < 80; i++) {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = "💖";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = Math.random() * 30 + 15 + "px";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 6000);
+    }
+
+    document.body.innerHTML = `
+      <div style="
+        height:100vh;
+        width:100%;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        flex-direction:column;
+        text-align:center;
+        background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+        color:white;
+        animation: pop 1s ease;
+        padding:30px;
+      ">
+        <h1 style="font-size:48px;">🎉 HUHH MERE PYAR ME PAGL LADKI😏!! 🎉</h1>
+        <p style="font-size:26px; max-width:500px;">
+          Happy anniversary cutie, got you last year💖<br><br>
+          I hope today makes you smile as much as you make me smile every day 😘
+        </p>
+      </div>
+    `;
+  }
+
+  // continuous floating hearts
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💕";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 28 + 12 + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+  }, 400);
+</script>
+
+</body>
+</html>
